@@ -190,18 +190,13 @@ export const cs = {
     headline: "Pojďme spolupracovat",
     subheadline:
       "Hledáte partnera pro pilotní projekt, investici nebo výzkumnou spolupráci? Ozvěte se nám.",
-    form: {
-      name: "Jméno",
-      email: "E-mail",
-      message: "Zpráva",
-      submit: "Odeslat zprávu",
-      placeholder_name: "Jan Novák",
-      placeholder_email: "jan@firma.cz",
-      placeholder_message: "Popište váš zájem nebo projekt...",
-    },
     info: {
+      location_label: "Lokalita",
       location: "Praha, Česká republika",
-      email: "hello@formitech.cz",
+      role_tomas: "Spoluzakladatel · Technologie & Věda",
+      role_michal: "Spoluzakladatel · Ekonomika & Business",
+      partnership_label: "Hledáme partnery pro:",
+      partnership_types: ["Pilotní projekty", "Investice & VC", "Výzkumná spolupráce", "Průmysloví partneři"],
     },
   },
   invest: {

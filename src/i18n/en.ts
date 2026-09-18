@@ -190,18 +190,13 @@ export const en = {
     headline: "Let's work together",
     subheadline:
       "Looking for a partner for a pilot project, investment, or research collaboration? Get in touch.",
-    form: {
-      name: "Name",
-      email: "Email",
-      message: "Message",
-      submit: "Send message",
-      placeholder_name: "John Smith",
-      placeholder_email: "john@company.com",
-      placeholder_message: "Describe your interest or project...",
-    },
     info: {
+      location_label: "Location",
       location: "Prague, Czech Republic",
-      email: "hello@formitech.cz",
+      role_tomas: "Co-founder · Technology & Science",
+      role_michal: "Co-founder · Economics & Business",
+      partnership_label: "Looking for partners for:",
+      partnership_types: ["Pilot projects", "Investment & VC", "Research collaboration", "Industrial partners"],
     },
   },
   invest: {
