@@ -35,7 +35,7 @@ export default function ContactSection() {
     {
       name: "Ing. Michal Salem",
       role: t("contact.info.role_michal"),
-      email: "michalsalem@ecoformitech.cz",
+      email: "michaelsalem@ecoformitech.cz",
     },
   ];
 
