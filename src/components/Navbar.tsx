@@ -1,124 +1,85 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import gsap from "gsap";
+import { NAV_LINKS } from "../lib/helpers";
+
+export function Wordmark({ className = "" }: { className?: string }) {
+  return <span className={`narrow lowercase tracking-[-0.04em] ${className}`}>ecoformitech</span>;
+}
 
 export default function Navbar() {
   const { t, i18n } = useTranslation();
-  const navRef = useRef<HTMLElement>(null);
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [showBar, setShowBar] = useState(true);
 
   useEffect(() => {
-    gsap.fromTo(
-      navRef.current,
-      { y: -60, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", delay: 0.5 }
-    );
-  }, []);
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
 
-  useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
-
-  const links = [
-    { key: "process", href: "#process" },
-    { key: "technology", href: "#technology" },
-    { key: "phb", href: "#phb" },
-    { key: "impact", href: "#impact" },
-    { key: "invest", href: "#invest", highlight: true },
-    { key: "about", href: "#about" },
-    { key: "contact", href: "#contact" },
-  ];
-
-  const toggleLang = () =>
-    i18n.changeLanguage(i18n.language === "cs" ? "en" : "cs");
+  const toggleLang = () => i18n.changeLanguage(i18n.language === "cs" ? "en" : "cs");
 
   return (
-    <nav
-      ref={navRef}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-[oklch(8%_0.01_250/92%)] backdrop-blur-xl border-b border-white/5"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
-        {/* Logo */}
-        <a href="#" className="group">
-          <span className="font-bold text-white text-lg tracking-tight gradient-text" style={{ fontFamily: "Space Grotesk, sans-serif" }}>
-            Formitech
-          </span>
-        </a>
-
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-7">
-          {links.map((l) => (
-            <a
-              key={l.key}
-              href={l.href}
-              className={
-                l.highlight
-                  ? "text-sm font-medium text-[#fbbf24] hover:text-[#fde68a] transition-colors duration-200"
-                  : "text-sm text-white/60 hover:text-white transition-colors duration-200"
-              }
-            >
-              {t(`nav.${l.key}`)}
+    <>
+      {showBar && (
+        <div className="bg-accent-soft text-ink">
+          <div className="relative flex items-center justify-center gap-4 md:gap-6 px-10 py-2.5">
+            <span className="narrow-regular text-lg md:text-[26px] leading-tight text-center">{t("announce.text")}</span>
+            <a href="#roadmap" className="hidden sm:inline-block bg-white px-5 py-1.5 text-base md:text-lg hover:bg-ink hover:text-white transition-colors">
+              {t("announce.cta")}
             </a>
-          ))}
-        </div>
-
-        {/* Right side */}
-        <div className="flex items-center gap-3">
-          <button
-            onClick={toggleLang}
-            className="text-xs font-medium text-white/50 hover:text-white transition-colors border border-white/10 hover:border-white/25 rounded-full px-3 py-1"
-          >
-            {i18n.language === "cs" ? "EN" : "CS"}
-          </button>
-          <a
-            href="#contact"
-            className="hidden md:inline-flex items-center gap-1.5 text-sm font-medium text-[oklch(8%_0.01_250)] bg-[oklch(79%_0.18_162)] hover:bg-[oklch(87%_0.13_162)] px-4 py-1.5 rounded-full transition-all duration-200 glow-btn"
-          >
-            {t("nav.contact")}
-          </a>
-          {/* Mobile hamburger */}
-          <button
-            className="md:hidden text-white/70 hover:text-white p-1"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-          >
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-              {menuOpen ? (
-                <path fillRule="evenodd" clipRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" />
-              ) : (
-                <path fillRule="evenodd" clipRule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" />
-              )}
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="md:hidden bg-[oklch(11%_0.015_250)] border-t border-white/5 px-6 py-4 flex flex-col gap-4">
-          {links.map((l) => (
-            <a
-              key={l.key}
-              href={l.href}
-              onClick={() => setMenuOpen(false)}
-              className={
-                l.highlight
-                  ? "text-sm font-medium text-[#fbbf24] hover:text-[#fde68a] transition-colors"
-                  : "text-sm text-white/60 hover:text-white transition-colors"
-              }
-            >
-              {t(`nav.${l.key}`)}
-            </a>
-          ))}
+            <button onClick={() => setShowBar(false)} aria-label="Close" className="absolute right-4 text-xl text-ink/50 hover:text-ink">
+              ×
+            </button>
+          </div>
         </div>
       )}
-    </nav>
+
+      <nav className="sticky top-0 z-50 bg-white border-b border-line">
+        <div className="flex items-stretch justify-between h-16 pl-6 md:pl-12">
+          <a href="#" className="flex items-center text-ink text-[34px]">
+            <Wordmark />
+          </a>
+
+          <div className="hidden md:flex items-stretch">
+            <div className="flex items-center gap-8 pr-9 text-lg text-ink">
+              {NAV_LINKS.map((l) => (
+                <a key={l.key} href={l.href} className="hover:text-accent transition-colors">
+                  {t(`nav.${l.key}`)}
+                </a>
+              ))}
+              <button onClick={toggleLang} className="mono text-sm text-ink/60 hover:text-ink border border-line px-2 py-0.5">
+                {i18n.language === "cs" ? "EN" : "CS"}
+              </button>
+            </div>
+            <a href="#contact" className="flex items-center px-9 border-l border-line text-lg text-ink hover:bg-ink hover:text-white transition-colors">
+              {t("nav.contact")}
+            </a>
+          </div>
+
+          <button className="md:hidden px-6 text-2xl text-ink" onClick={() => setOpen(true)} aria-label="Menu">
+            ☰
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile full-screen menu */}
+      {open && (
+        <div className="md:hidden fixed inset-0 z-50 bg-white flex flex-col px-6 py-5">
+          <div className="flex items-center justify-between mb-10">
+            <span className="text-ink text-[34px]"><Wordmark /></span>
+            <button onClick={() => setOpen(false)} className="text-3xl text-ink" aria-label="Close menu">×</button>
+          </div>
+          <div className="flex flex-col gap-3">
+            {[...NAV_LINKS, { key: "contact", href: "#contact" }].map((l) => (
+              <a key={l.key} href={l.href} onClick={() => setOpen(false)} className="narrow text-[44px] text-ink">
+                {t(`nav.${l.key}`)}
+              </a>
+            ))}
+          </div>
+          <button onClick={toggleLang} className="mt-auto self-start mono text-sm border border-line px-3 py-1 text-ink">
+            {i18n.language === "cs" ? "English" : "Čeština"}
+          </button>
+        </div>
+      )}
+    </>
   );
 }

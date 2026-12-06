@@ -1,79 +1,49 @@
 import { useTranslation } from "react-i18next";
+import { NAV_LINKS } from "../lib/helpers";
+import { Wordmark } from "./Navbar";
 
 export default function Footer() {
   const { t } = useTranslation();
   const year = new Date().getFullYear();
 
-  const navLinks = [
-    { key: "process", href: "#process" },
-    { key: "technology", href: "#technology" },
-    { key: "phb", href: "#phb" },
-    { key: "impact", href: "#impact" },
-    { key: "invest", href: "#invest", highlight: true },
-    { key: "about", href: "#about" },
-    { key: "contact", href: "#contact" },
+  const people = [
+    { name: "Ing. Michael Salem", role: t("footer.role_michael"), email: "michaelsalem@ecoformitech.cz" },
+    { name: "Mgr. Tomáš Svoboda", role: t("footer.role_tomas"), email: "svobodatomas@ecoformitech.cz" },
   ];
 
   return (
-    <footer className="relative border-t border-white/5 py-14 px-6 bg-[oklch(8%_0.01_250)]">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row items-start justify-between gap-10 mb-12">
-          {/* Brand */}
-          <div className="max-w-xs">
-            <div className="mb-4">
-              <span className="font-bold text-lg gradient-text" style={{ fontFamily: "Space Grotesk, sans-serif" }}>Formitech</span>
-            </div>
-            <p className="text-white/35 text-sm leading-relaxed">{t("footer.tagline")}</p>
-            <div className="flex items-center gap-1.5 mt-4">
-              <div className="w-2 h-2 rounded-full bg-[oklch(62%_0.20_162)] animate-pulse" />
-              <span className="text-[oklch(62%_0.20_162)] text-xs font-medium">CO₂ → HCOO⁻ → PHB</span>
-            </div>
-          </div>
-
-          {/* Nav */}
-          <div>
-            <p className="text-white/25 text-xs uppercase tracking-widest mb-4">{t("footer.links")}</p>
-            <div className="flex flex-col gap-2.5">
-              {navLinks.map(l => (
-                <a
-                  key={l.key}
-                  href={l.href}
-                  className={
-                    l.highlight
-                      ? "text-[#fbbf24]/70 hover:text-[#fbbf24] text-sm transition-colors duration-200"
-                      : "text-white/45 hover:text-white text-sm transition-colors duration-200"
-                  }
-                >
-                  {t(`nav.${l.key}`)}
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* CTA */}
-          <div className="max-w-xs">
-            <p className="text-white/25 text-xs uppercase tracking-widest mb-4">Newsletter</p>
-            <div className="flex gap-2">
-              <input
-                type="email"
-                placeholder="hello@firma.cz"
-                className="flex-1 bg-white/5 border border-white/8 rounded-lg px-3 py-2 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[oklch(62%_0.20_162/40%)] transition-colors"
-              />
-              <button className="px-4 py-2 rounded-lg bg-[oklch(62%_0.20_162)] hover:bg-[oklch(70%_0.20_162)] text-[oklch(8%_0.01_250)] text-sm font-semibold transition-all duration-200">
-                →
-              </button>
-            </div>
-          </div>
+    <footer id="contact" className="bg-white text-ink border-t border-line">
+      <div className="grid md:grid-cols-[1.36fr_1fr] [&>*]:min-w-0">
+        <div className="px-6 md:pl-[max(1.5rem,calc((100vw-1200px)/2+1.5rem))] md:pr-12 py-10 md:py-12 border-b md:border-b-0 md:border-r border-line">
+          <div className="narrow text-[36px] md:text-[40px] leading-none mb-16">{t("footer.tagline")}</div>
+          <div className="text-xl mb-2">{t("footer.company")}</div>
+          <ul className="space-y-1.5">
+            {NAV_LINKS.map((l) => (
+              <li key={l.key}>
+                <a href={l.href} className="text-[15px] hover:text-accent transition-colors">{t(`nav.${l.key}`)}</a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="border-t border-white/5 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-white/25 text-xs">
-            © {year} Formitech. {t("footer.rights")}
-          </p>
-          <p className="text-white/15 text-xs">
-            Praha, Czech Republic
-          </p>
+        <div className="px-6 md:px-12 py-10 md:py-12">
+          <a href="#" className="block text-[60px] sm:text-[88px] md:text-[80px] xl:text-[104px] leading-none mb-10">
+            <Wordmark />
+          </a>
+          <div className="text-sm mb-4">{t("footer.contact")}</div>
+          <div className="space-y-5">
+            {people.map((p) => (
+              <div key={p.email}>
+                <div className="mono text-[11px] uppercase text-ink/50">{p.role} · {p.name}</div>
+                <a href={`mailto:${p.email}`} className="text-xl hover:text-accent transition-colors break-all">{p.email}</a>
+              </div>
+            ))}
+          </div>
         </div>
+      </div>
+
+      <div className="border-t border-line px-6 md:px-12 py-5 text-xs flex gap-10">
+        <span>© {year} Ecoformitech, {t("footer.rights")}</span>
       </div>
     </footer>
   );

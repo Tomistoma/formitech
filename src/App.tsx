@@ -1,13 +1,11 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import ProblemSection from "./components/ProblemSection";
-import ProcessSection from "./components/ProcessSection";
-import TechSection from "./components/TechSection";
-import PHBSection from "./components/PHBSection";
-import ImpactSection from "./components/ImpactSection";
-import InvestorSection from "./components/InvestorSection";
-import AboutSection from "./components/AboutSection";
-import ContactSection from "./components/ContactSection";
+import Story from "./components/Story";
+import Technology from "./components/Technology";
+import Market from "./components/Market";
+import Roadmap from "./components/Roadmap";
+import Team from "./components/Team";
+import Invest from "./components/Invest";
 import Footer from "./components/Footer";
 
 export default function App() {
@@ -16,14 +14,12 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <ProblemSection />
-        <ProcessSection />
-        <TechSection />
-        <PHBSection />
-        <ImpactSection />
-        <InvestorSection />
-        <AboutSection />
-        <ContactSection />
+        <Story />
+        <Technology />
+        <Market />
+        <Roadmap />
+        <Team />
+        <Invest />
       </main>
       <Footer />
     </>
