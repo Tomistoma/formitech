@@ -18,7 +18,7 @@ export const cs = {
   },
   intro: {
     paragraphs: [
-      "Celý svět sužuje krize mikroplastů a plastového odpadu. V oceánech jsou ostrovy tvořené čistě plastovým odpadem a mikroplasty byly nalezeny v každém lidském mozku.",
+      "Celý svět zužuje krize mikroplastů a plastového odpadu. V oceánech jsou ostrovy tvořené čistě plastovým odpadem a mikroplasty byly nalezeny v každém lidském mozku.",
       "Druhou světovou krizí je globální oteplování způsobené nadměrnými emisemi CO₂ v atmosféře, které jsou primárně produkované industriálním sektorem.",
       "Ecoformitech vyvíjí technologii, která má odpověď na obě zmíněné krize.",
       "Technologie za pomocí elektrochemie přemění emise oxidu uhličitého na potravu pro bakterie, které ji následně biotechnologicky přemění na biodegradabilní plast PHA.",
