@@ -11,7 +11,7 @@ type Props = {
 };
 
 /**
- * Generated "macro product shot" of PHB pellets — stands in for photography.
+ * Generated "macro product shot" of PHA pellets — stands in for photography.
  * Cream, lens-shaped pellets drift slowly in a foggy, warmly lit space.
  */
 export default function PelletField({ background = "#14211b", count = 260, offsetX = 6, className = "" }: Props) {

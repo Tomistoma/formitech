@@ -15,7 +15,7 @@ export default function Technology() {
       <Container>
         <SplitHead eyebrow={t("tech.eyebrow")} headline={t("tech.headline")} lead={t("tech.lead")} />
 
-        {/* Process: CO2 -> steps -> PHB */}
+        {/* Process: CO2 -> steps -> PHA */}
         <div data-reveal className="grid md:grid-cols-[auto_1fr_1fr_1fr_auto] border-t border-b border-line mb-20">
           <Endpoint label="CO₂" />
           {steps.map((s, i) => (
@@ -25,7 +25,7 @@ export default function Technology() {
               <p className="text-lg leading-snug text-ink-soft/80">{s.text}</p>
             </div>
           ))}
-          <Endpoint label="PHB" accent />
+          <Endpoint label="PHA" accent />
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">

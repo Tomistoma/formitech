@@ -34,8 +34,8 @@ export const en = {
     lead: "We combine electrochemistry and biotechnology in a single process.",
     steps: [
       { title: "Electrolysis", text: "Captured CO₂ is converted into a feedstock for bacteria." },
-      { title: "Fermentation", text: "Bacteria turn the feedstock into PHB." },
-      { title: "Pellets", text: "PHB is isolated and processed into standard pellets." },
+      { title: "Fermentation", text: "Bacteria turn the feedstock into PHA." },
+      { title: "Pellets", text: "PHA is isolated and processed into standard pellets." },
     ],
     benefits: [
       { title: "Ready-to-use feedstock", text: "Pellets can be processed directly, just like PP/PE" },
@@ -98,7 +98,7 @@ export const en = {
     options: [
       { amount: "€250k", label: "Full technology per our blueprint" },
     ],
-    milestone: "Next milestone: the model produces PHB, with measured yield and cost per kg.",
+    milestone: "Next milestone: the model produces PHA, with measured yield and cost per kg.",
     cta: "Book a meeting",
     partners_label: "Supported by",
     partners: ["Transformation Campus Most", "Orlen Unipetrol Foundation", "SIC Start"],

@@ -34,8 +34,8 @@ export const cs = {
     lead: "Spojujeme elektrochemii a biotechnologii do jednoho procesu.",
     steps: [
       { title: "Elektrolýza", text: "Zachycený CO₂ převedeme na živinu pro bakterie." },
-      { title: "Fermentace", text: "Bakterie přetvoří surovinu na PHB." },
-      { title: "Granulát", text: "PHB izolujeme a zpracujeme na standardní pelety." },
+      { title: "Fermentace", text: "Bakterie přetvoří surovinu na PHA." },
+      { title: "Granulát", text: "PHA izolujeme a zpracujeme na standardní pelety." },
     ],
     benefits: [
       { title: "Hned použitelná surovina", text: "Pelety lze přímo zpracovávat stejně jako PP/PE" },
